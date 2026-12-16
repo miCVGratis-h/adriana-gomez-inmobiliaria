@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KT Gestión Inmobiliaria</title>
+<style>
+:root{--green:#173d32;--green2:#245847;--cream:#f4f0e7;--paper:#fffdf8;--gold:#b79b67;--ink:#26332d}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--green);color:#fff;padding:22px max(5vw,20px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-size:27px;letter-spacing:1px}.brand small{display:block;font:11px Arial;letter-spacing:4px;color:#e5d9c3;margin-top:5px}
+nav{display:flex;gap:10px;flex-wrap:wrap}button,a.btn{border:0;border-radius:5px;padding:11px 16px;cursor:pointer;text-decoration:none;font-weight:600}
+nav button{background:transparent;color:white;border:1px solid #ffffff66}.primary{background:var(--gold);color:#172c24}.outline{background:transparent;border:1px solid var(--green)!important;color:var(--green)}
+.hero{padding:75px 8vw;background:linear-gradient(90deg,#173d32ed,#173d3280),url('https://images.unsplash.com/photo-160059 ацә?auto=format&fit=crop&w=1800&q=80') center/cover;color:white}
+.hero h1{font:clamp(34px,5vw,58px) Georgia,serif;max-width:650px;margin:0 0 16px}.hero p{font-size:17px;line-height:1.6;max-width:560px}
+main{max-width:1150px;margin:auto;padding:42px 22px}.section-title{font:32px Georgia,serif;color:var(--green);margin:0 0 8px}.muted{color:#65736c}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.filters input,.filters select,input,textarea,select{padding:12px;border:1px solid #d8d2c5;border-radius:5px;background:white;font:inherit;min-width:0}
+.filters input{flex:1;min-width:190px}.filters select{min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}.property{background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 6px 24px #1d332010}.property img{width:100%;height:190px;object-fit:cover;background:#ddd}.pbody{padding:18px}.tag{font-size:11px;letter-spacing:1px;color:var(--green2);font-weight:bold;text-transform:uppercase}.property h3{font:23px Georgia,serif;margin:9px 0}.price{font-weight:bold;color:var(--green);font-size:19px}.details{color:#65736c;font-size:14px;line-height:1.6}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.empty{padding:35px;text-align:center;background:#fffdf8;border-radius:8px;color:#68756e}
+footer{background:var(--green);color:#f8f4eb;padding:35px 8vw;margin-top:50px;line-height:1.8}
+#admin{display:none;background:#fffdf8;border:1px solid #ded7c8;border-radius:9px;padding:25px;margin:25px 0}
+#admin h2{font:27px Georgia,serif;color:var(--green)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.formgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#526159}.formgrid .wide{grid-column:1/-1}.formgrid input,.formgrid select,.formgrid textarea{width:100%}
+.admin-list{margin-top:25px;border-top:1px solid #ddd;padding-top:15px}.admin-row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+@media(max-width:620px){.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}.hero{padding:55px 24px}}
+</style></head>
+<body>
+<header><div class="brand">KT GESTIÓN<small>INMOBILIARIA</small></div><nav><button onclick="document.getElementById('propiedades').scrollIntoView({behavior:'smooth'})">Propiedades</button><button onclick="document.getElementById('contacto').scrollIntoView({behavior:'smooth'})">Contacto</button><button onclick="toggleAdmin()">Administrar propiedades</button></nav></header>
+<section class="hero"><h1>Encontrá el lugar donde empieza tu próxima historia.</h1><p>Te acompañamos en cada paso para comprar, vender o alquilar. Atención personalizada en todas las zonas.</p><a class="btn primary" href="#propiedades">Ver propiedades</a></section>
+<main id="propiedades"><h2 class="section-title">Propiedades destacadas</h2><p class="muted">Explorá las oportunidades disponibles.</p>
+<div class="filters"><input id="search" placeholder="Buscar por ubicación o propiedad..." oninput="render()"><select id="filterOperation" onchange="render()"><option value="">Todas las operaciones</option><option>Venta</option><option>Alquiler</option><option>Alquiler temporal</option></select><select id="filterType" onchange="render()"><option value="">Todos los tipos</option><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Local</option><option>PH</option><option>Otro</option></select></div>
+<div id="cards" class="grid"></div></main>
+<section id="contacto" style="background:#e9e3d6;padding:35px 8vw"><h2 class="section-title">Hablemos de tu próximo paso</h2><p>Atención virtual y presencial · Todas las zonas</p><p><b>WhatsApp:</b> 11 6170-4927 &nbsp; <b>Instagram:</b> @adriana.ktgestion</p><p><b>Email:</b> trami0707@gmail.com</p><a class="btn primary" href="https://wa.me/5491161704927" target="_blank">Contactar por WhatsApp</a> <a class="btn outline" href="https://www.instagram.com/adriana.ktgestion/" target="_blank">Instagram</a></section>
+<footer>KT Gestión Inmobiliaria · Atención personalizada en todas las zonas.<br>WhatsApp 11 6170-4927 · trami0707@gmail.com</footer>
+<script>
+const KEY='kt_gestion_propiedades_v1';
+let properties=JSON.parse(localStorage.getItem(KEY)||'[]');
+const money=n=>{if(!n)return 'Consultar precio';let v=Number(n);return v.toLocaleString('es-AR',{maximumFractionDigits:0})};
+function save(){localStorage.setItem(KEY,JSON.stringify(properties));render();renderAdminList()}
+function render(){let q=document.getElementById('search').value.toLowerCase(),op=document.getElementById('filterOperation').value,ty=document.getElementById('filterType').value;
+let found=properties.filter(p=>(!q||(p.title+' '+p.location+' '+p.description).toLowerCase().includes(q))&&(!op||p.operation===op)&&(!ty||p.type===ty));
+document.getElementById('cards').innerHTML=found.length?found.map(p=>`<article class="property"><img src="${p.photo||'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'}" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'"><div class="pbody"><span class="tag">${esc(p.operation)} · ${esc(p.type)}</span><h3>${esc(p.title)}</h3><div class="price">${p.currency==='USD'?'USD ':'$ '}${money(p.price)}</div><p class="details">📍 ${esc(p.location)}<br>${esc(p.rooms||'')} ${p.rooms?'ambientes · ':''}${esc(p.area||'')}${p.area?' m²':''}<br>${esc(p.description)}</p><a class="btn primary" target="_blank" href="https://wa.me/5491161704927?text=${encodeURIComponent('Hola, quisiera consultar por '+p.title+' en '+p.location)}">Consultar</a></div></article>`).join(''):'<div class="empty">Todavía no hay propiedades publicadas. Podés agregarlas desde “Administrar propiedades”.</div>'}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleAdmin(){let a=document.getElementById('admin');a.style.display=a.style.display==='block'?'none':'block';a.scrollIntoView({behavior:'smooth'});renderAdminList()}
+let editing=null;
+function resetForm(){editing=null;document.getElementById('propertyForm').reset();document.getElementById('formTitle').textContent='Agregar una propiedad';document.getElementById('saveBtn').textContent='Guardar propiedad'}
+function renderAdminList(){let el=document.getElementById('adminList');if(!el)return;el.innerHTML=properties.length?properties.map((p,i)=>`<div class="admin-row"><div><b>${esc(p.title)}</b><div class="muted">${esc(p.operation)} · ${esc(p.location)}</div></div><div><button class="outline" onclick="editProperty(${i})">Editar</button> <button class="outline" onclick="deleteProperty(${i})">Eliminar</button></div></div>`).join(''):'<p class="muted">Todavía no cargaste propiedades.</p>'}
+function editProperty(i){let p=properties[i];editing=i;for(let k of ['title','operation','type','location','price','currency','rooms','area','photo','description'])document.getElementById(k).value=p[k]||'';document.getElementById('formTitle').textContent='Editar propiedad';document.getElementById('saveBtn').textContent='Guardar cambios';document.getElementById('admin').scrollIntoView({behavior:'smooth'})}
+function deleteProperty(i){if(confirm('¿Querés eliminar esta propiedad?')){properties.splice(i,1);save();resetForm()}}
+document.getElementById('propertyForm').addEventListener('submit',e=>{e.preventDefault();let p={};for(let k of ['title','operation','type','location','price','currency','rooms','area','photo','description'])p[k]=document.getElementById(k).value.trim();if(editing===null)properties.unshift(p);else properties[editing]=p;save();resetForm();alert('¡Propiedad guardada!')});
+render();renderAdminList();
+</script>
+<div id="admin" style="max-width:1100px;margin:0 auto 40px"><h2>Panel de administración</h2><p class="muted">Agregá y administrá las propiedades que se muestran en esta página. Los cambios se guardan en este navegador.</p><form id="propertyForm"><h3 id="formTitle">Agregar una propiedad</h3><div class="formgrid">
+<label>Título<input id="title" required placeholder="Ej. Casa luminosa con jardín"></label>
+<label>Operación<select id="operation" required><option>Venta</option><option>Alquiler</option><option>Alquiler temporal</option></select></label>
+<label>Tipo<select id="type"><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Local</option><option>PH</option><option>Otro</option></select></label>
+<label>Ubicación<input id="location" required placeholder="Localidad, barrio o zona"></label>
+<label>Precio<input id="price" type="number" min="0" placeholder="Ej. 85000"></label>
+<label>Moneda<select id="currency"><option>USD</option><option>ARS</option></select></label>
+<label>Ambientes<input id="rooms" placeholder="Ej. 3"></label><label>Superficie (m²)<input id="area" placeholder="Ej. 120"></label>
+<label class="wide">Foto (pegá el enlace de una imagen)<input id="photo" type="url" placeholder="https://..."></label>
+<label class="wide">Descripción<textarea id="description" rows="3" placeholder="Contá los detalles principales..."></textarea></label>
+</div><div class="actions"><button class="primary" id="saveBtn">Guardar propiedad</button><button type="button" class="outline" onclick="resetForm()">Limpiar</button></div></form><div class="admin-list"><h3>Mis propiedades</h3><div id="adminList"></div></div></div>
+</body></html>
