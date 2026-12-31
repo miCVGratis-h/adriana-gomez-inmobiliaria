@@ -1,0 +1,2 @@
+export const metadata={title:"KT Gestión Inmobiliaria",description:"Compra, venta y alquiler de propiedades"};
+export default function RootLayout({children}:{children:React.ReactNode}){return <html lang="es"><body style={{margin:0,background:"#f4f0e7"}}>{children}</body></html>}
